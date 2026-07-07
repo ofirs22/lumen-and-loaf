@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen &amp; Loaf — Artisan Bakery &amp; Café</title>
+  <meta name="description" content="Handcrafted breads, pastries, and coffee in the heart of the neighborhood. Lumen & Loaf — where craft meets comfort." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen:  { DEFAULT: '#FAF5EE', dark: '#F0E8DC' },
+            bark:   { DEFAULT: '#5C3D2E', light: '#7A5544', dark: '#3B2416' },
+            amber:  { DEFAULT: '#D4893A', light: '#E8A95C', dark: '#B06E22' },
+            sage:   { DEFAULT: '#6B7C5E', light: '#8A9E7A' },
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+            sans:  ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          keyframes: {
+            fadeUp: { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+          },
+          animation: {
+            fadeUp: 'fadeUp 0.7s ease both',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    html { scroll-behavior: smooth; }
+    .nav-link:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid #D4893A; outline-offset: 3px;
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #3B2416 0%, #5C3D2E 40%, #7A5544 70%, #D4893A 100%);
+    }
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    .card-hover { transition: transform 200ms ease, box-shadow 200ms ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(92,61,46,0.15); }
+    .gallery-item { aspect-ratio: 1/1; overflow: hidden; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    [data-anim] { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    [data-anim].visible { opacity: 1; transform: none; }
+    .menu-badge { display: inline-block; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-linen text-bark antialiased">
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────────────── -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-linen/90 backdrop-blur-sm border-b border-bark/10">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="#hero" class="font-serif text-xl font-bold text-bark tracking-tight">
+        Lumen <span class="text-amber">&amp;</span> Loaf
+      </a>
+      <button
+        id="nav-toggle"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        class="md:hidden p-2 rounded text-bark cursor-pointer"
+        aria-label="Toggle navigation"
+      >
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <ul id="nav-menu" role="list"
+        class="hidden md:flex gap-7 text-sm font-medium text-bark/80"
+      >
+        <li><a href="#menu"     class="nav-link hover:text-amber transition-colors duration-150">Menu</a></li>
+        <li><a href="#craft"    class="nav-link hover:text-amber transition-colors duration-150">Our Craft</a></li>
+        <li><a href="#preorder" class="nav-link hover:text-amber transition-colors duration-150">Pre-Order</a></li>
+        <li><a href="#visit"    class="nav-link hover:text-amber transition-colors duration-150">Visit</a></li>
+        <li><a href="#gallery"  class="nav-link hover:text-amber transition-colors duration-150">Gallery</a></li>
+        <li>
+          <a href="#preorder"
+            class="bg-amber text-white px-4 py-1.5 rounded-full hover:bg-amber-dark transition-colors duration-150 cursor-pointer">
+            Order Now
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-bark/10 bg-linen px-5 py-4">
+      <ul role="list" class="flex flex-col gap-4 text-sm font-medium text-bark/80">
+        <li><a href="#menu"     class="nav-link block hover:text-amber transition-colors duration-150">Menu</a></li>
+        <li><a href="#craft"    class="nav-link block hover:text-amber transition-colors duration-150">Our Craft</a></li>
+        <li><a href="#preorder" class="nav-link block hover:text-amber transition-colors duration-150">Pre-Order</a></li>
+        <li><a href="#visit"    class="nav-link block hover:text-amber transition-colors duration-150">Visit</a></li>
+        <li><a href="#gallery"  class="nav-link block hover:text-amber transition-colors duration-150">Gallery</a></li>
+        <li>
+          <a href="#preorder"
+            class="inline-block bg-amber text-white px-5 py-2 rounded-full hover:bg-amber-dark transition-colors duration-150">
+            Order Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ─── HERO ─────────────────────────────────────────────────────────────── -->
+    <section id="hero" class="relative hero-bg grain min-h-screen flex items-center justify-center text-center px-5 pt-16">
+      <div class="relative z-10 max-w-3xl mx-auto py-24">
+        <p class="text-amber-light text-xs font-semibold tracking-[0.2em] uppercase mb-6 animate-fadeUp" style="animation-delay:0.1s">
+          Artisan Bakery &amp; Café — Est. 2019
+        </p>
+        <h1 class="text-white font-serif text-5xl sm:text-6xl md:text-7xl leading-tight mb-6 animate-fadeUp" style="animation-delay:0.25s">
+          Where Light<br/>
+          <em class="text-amber-light not-italic">Meets Loaf</em>
+        </h1>
+        <p class="text-white/75 text-lg sm:text-xl max-w-xl mx-auto mb-10 animate-fadeUp" style="animation-delay:0.4s">
+          Handcrafted sourdoughs, flaky pastries, and slow-drip coffee — made with patience, flour, and a little obsession.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fadeUp" style="animation-delay:0.55s">
+          <a href="#preorder"
+            class="bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-3.5 rounded-full transition-colors duration-200 cursor-pointer">
+            Pre-Order a Loaf
+          </a>
+          <a href="#menu"
+            class="border border-white/40 hover:border-white text-white font-semibold px-8 py-3.5 rounded-full transition-colors duration-200 cursor-pointer">
+            View Menu
+          </a>
+        </div>
+      </div>
+      <!-- scroll cue -->
+      <a href="#menu" aria-label="Scroll to menu"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 hover:text-white transition-colors animate-bounce cursor-pointer">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ─── MENU ──────────────────────────────────────────────────────────────── -->
+    <section id="menu" class="bg-linen py-24 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-anim>
+          <p class="text-amber text-xs font-semibold tracking-[0.2em] uppercase mb-3">What We Bake</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-bark mb-4">The Menu</h2>
+          <p class="text-bark/60 max-w-md mx-auto">Everything made from scratch, every morning. No preservatives, no shortcuts.</p>
+        </div>
+
+        <!-- Category tabs -->
+        <div class="flex flex-wrap gap-2 justify-center mb-12" role="tablist">
+          <button role="tab" aria-selected="true"  data-filter="all"     class="filter-btn active px-5 py-2 rounded-full text-sm font-medium transition-colors duration-150 cursor-pointer bg-bark text-white">All</button>
+          <button role="tab" aria-selected="false" data-filter="breads"  class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors duration-150 cursor-pointer border border-bark/20 text-bark hover:bg-bark/5">Breads</button>
+          <button role="tab" aria-selected="false" data-filter="pastry"  class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors duration-150 cursor-pointer border border-bark/20 text-bark hover:bg-bark/5">Pastries</button>
+          <button role="tab" aria-selected="false" data-filter="drinks"  class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-colors duration-150 cursor-pointer border border-bark/20 text-bark hover:bg-bark/5">Drinks</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-grid">
+
+          <!-- Breads -->
+          <article class="menu-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="breads" data-anim>
+            <div class="h-48 bg-gradient-to-br from-amber/20 to-bark/10 flex items-center justify-center">
+              <svg class="w-20 h-20 text-amber/60" fill="currentColor" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="24" ry="14"/><ellipse cx="32" cy="28" rx="18" ry="10"/><ellipse cx="32" cy="20" rx="12" ry="7"/></svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="font-serif text-xl text-bark">Country Sourdough</h3>
+                <span class="text-amber font-semibold ml-2">$12</span>
+              </div>
+              <p class="text-bark/60 text-sm leading-relaxed mb-3">78% hydration, 24-hour cold ferment, sesame-seeded crust. The crowd favorite.</p>
+              <span class="menu-badge bg-amber/10 text-amber">Signature</span>
+            </div>
+          </article>
+
+          <article class="menu-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="breads" data-anim>
+            <div class="h-48 bg-gradient-to-br from-bark/15 to-amber/10 flex items-center justify-center">
+              <svg class="w-20 h-20 text-bark/40" fill="currentColor" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="24" width="48" height="20" rx="10"/><rect x="14" y="18" width="36" height="12" rx="6"/></svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="font-serif text-xl text-bark">Dark Rye</h3>
+                <span class="text-amber font-semibold ml-2">$10</span>
+              </div>
+              <p class="text-bark/60 text-sm leading-relaxed mb-3">Whole-grain rye, caraway, malt. Dense, tangy, and deeply satisfying.</p>
+              <span class="menu-badge bg-sage/10 text-sage">Vegan</span>
+            </div>
+          </article>
+
+          <article class="menu-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="breads" data-anim>
+            <div class="h-48 bg-gradient-to-br from-amber/25 to-amber/5 flex items-center justify-center">
+              <svg class="w-16 h-16 text-amber/50" fill="currentColor" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 36 Q32 10 54 36 Q32 56 10 36z"/></svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="font-serif text-xl text-bark">Olive &amp; Herb Focaccia</h3>
+                <span class="text-amber font-semibold ml-2">$9</span>
+              </div>
+              <p class="text-bark/60 text-sm leading-relaxed mb-3">Rosemary, Castelvetrano olives, flaky sea salt. Fresh daily at noon.</p>
+              <span class="menu-badge bg-sage/10 text-sage">Vegan</span>
+            </div>
+          </article>
+
+          <!-- Pastries -->
+          <article class="menu-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="pastry" data-anim>
+            <div class="h-48 bg-gradient-to-br from-amber/30 to-linen-dark flex items-center justify-center">
+              <svg class="w-20 h-20 text-amber/50" fill="currentColor" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 44 Q18 20 32 18 Q46 20 52 44 Z"/><rect x="18" y="42" width="28" height="6" rx="3"/></svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="font-serif text-xl text-bark">Butter Croissant</h3>
+                <span class="text-amber font-semibold ml-2">$5</span>
+              </div>
+              <p class="text-bark/60 text-sm leading-relaxed mb-3">Laminated with 84% fat butter. 27 layers. Made before dawn so you can have them by 7.</p>
+              <span class="menu-badge bg-amber/10 text-amber">Bestseller</span>
+            </div>
+          </article>
+
+          <article class="menu-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="pastry" data-anim>
+            <div class="h-48 bg-gradient-to-br from-bark/10 to-amber/20 flex items-center justify-center">
+              <svg class="w-16 h-16 text-bark/30" fill="currentColor" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="font-serif text-xl text-bark">Morning Kouign-Amann</h3>
+                <span class="text-amber font-semibold ml-2">$6</span>
+              </div>
+              <p class="text-bark/60 text-sm leading-relaxed mb-3">Caramelized, salty-sweet, crisp edges. Breton pastry done right.</p>
+              <span class="menu-badge bg-bark/10 text-bark/70">Limited</span>
+            </div>
+          </article>
+
+          <!-- Drinks -->
+          <article class="menu-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="drinks" data-anim>
+            <div class="h-48 bg-gradient-to-br from-bark/20 to-bark/5 flex items-center justify-center">
+              <svg class="w-16 h-20 text-bark/40" fill="currentColor" viewBox="0 0 48 64" aria-hidden="true"><rect x="10" y="10" width="28" height="42" rx="6"/><rect x="14" y="6" width="20" height="8" rx="4"/><rect x="18" y="2" width="12" height="6" rx="3"/></svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="font-serif text-xl text-bark">Pour-Over Coffee</h3>
+                <span class="text-amber font-semibold ml-2">$6</span>
+              </div>
+              <p class="text-bark/60 text-sm leading-relaxed mb-3">Single-origin beans, 4-minute brew. We rotate the origin monthly.</p>
+              <span class="menu-badge bg-sage/10 text-sage">Rotating</span>
+            </div>
+          </article>
+
+        </div><!-- /menu-grid -->
+      </div>
+    </section>
+
+    <!-- ─── CRAFT ─────────────────────────────────────────────────────────────── -->
+    <section id="craft" class="bg-bark text-white py-24 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div data-anim>
+            <p class="text-amber-light text-xs font-semibold tracking-[0.2em] uppercase mb-4">Our Story</p>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-tight mb-6">
+              Slow Bread,<br/><em class="text-amber-light">Fast Mornings</em>
+            </h2>
+            <p class="text-white/70 leading-relaxed mb-5">
+              Lumen &amp; Loaf started in 2019 with one stone deck oven and a conviction that great bread can't be rushed. Our starters are fed twice daily. Our doughs cold-ferment overnight. Our bakers arrive at 3 AM — not because they have to, but because the oven doesn't care what time it is.
+            </p>
+            <p class="text-white/70 leading-relaxed mb-8">
+              We source flour from a single family-run mill 40 miles north. We use butter from grass-fed herds. Every loaf is scored by hand. Lumen means light — and we believe good bread, like good light, changes the whole room.
+            </p>
+            <div class="grid grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="font-serif text-3xl text-amber mb-1">48h</div>
+                <div class="text-white/50 text-xs uppercase tracking-widest">Ferment</div>
+              </div>
+              <div class="text-center">
+                <div class="font-serif text-3xl text-amber mb-1">3 AM</div>
+                <div class="text-white/50 text-xs uppercase tracking-widest">Bake Start</div>
+              </div>
+              <div class="text-center">
+                <div class="font-serif text-3xl text-amber mb-1">1 Mill</div>
+                <div class="text-white/50 text-xs uppercase tracking-widest">Flour Source</div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4" data-anim>
+            <div class="rounded-2xl overflow-hidden bg-bark-light/30 aspect-square flex items-center justify-center">
+              <svg class="w-24 h-24 text-amber/40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26"/>
+                <path d="M20 32 Q32 10 44 32 Q32 54 20 32z" fill="currentColor" opacity="0.3"/>
+              </svg>
+            </div>
+            <div class="rounded-2xl overflow-hidden bg-amber/10 aspect-square mt-8 flex items-center justify-center">
+              <svg class="w-24 h-24 text-amber/30" fill="currentColor" viewBox="0 0 64 64" aria-hidden="true">
+                <ellipse cx="32" cy="38" rx="24" ry="14"/>
+                <ellipse cx="32" cy="28" rx="18" ry="10"/>
+                <ellipse cx="32" cy="20" rx="12" ry="7"/>
+              </svg>
+            </div>
+            <div class="rounded-2xl overflow-hidden bg-white/5 aspect-square -mt-4 flex items-center justify-center">
+              <svg class="w-20 h-20 text-white/20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M10 52 L32 12 L54 52 Z"/>
+                <path d="M20 52 L32 28 L44 52 Z" fill="currentColor" opacity="0.3"/>
+              </svg>
+            </div>
+            <div class="rounded-2xl overflow-hidden bg-bark-light/20 aspect-square mt-2 flex items-center justify-center">
+              <svg class="w-20 h-20 text-amber/25" fill="currentColor" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="8" y="24" width="48" height="20" rx="10"/>
+                <rect x="14" y="18" width="36" height="12" rx="6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- Process steps -->
+        <div class="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-anim>
+          <div class="bg-white/5 rounded-2xl p-6">
+            <div class="font-serif text-5xl text-amber/50 mb-3">01</div>
+            <h3 class="font-serif text-lg mb-2">Mill &amp; Mix</h3>
+            <p class="text-white/55 text-sm leading-relaxed">Fresh-milled grain, hydrated to recipe, autolyse for 45 minutes.</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-6">
+            <div class="font-serif text-5xl text-amber/50 mb-3">02</div>
+            <h3 class="font-serif text-lg mb-2">Long Ferment</h3>
+            <p class="text-white/55 text-sm leading-relaxed">Bulk ferment at room temperature, then overnight cold proof at 38°F.</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-6">
+            <div class="font-serif text-5xl text-amber/50 mb-3">03</div>
+            <h3 class="font-serif text-lg mb-2">Shape &amp; Score</h3>
+            <p class="text-white/55 text-sm leading-relaxed">Each loaf shaped by hand. Scored with a single lame stroke before the oven.</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-6">
+            <div class="font-serif text-5xl text-amber/50 mb-3">04</div>
+            <h3 class="font-serif text-lg mb-2">Stone Deck</h3>
+            <p class="text-white/55 text-sm leading-relaxed">500°F stone deck oven, steam injection, 45 minutes to a dark, crackling crust.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PRE-ORDER ─────────────────────────────────────────────────────────── -->
+    <section id="preorder" class="bg-linen-dark py-24 px-5">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-12" data-anim>
+          <p class="text-amber text-xs font-semibold tracking-[0.2em] uppercase mb-3">Reserve Yours</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-bark mb-4">Pre-Order a Loaf</h2>
+          <p class="text-bark/60 max-w-md mx-auto">
+            We bake to order on Friday mornings. Submit by Wednesday 9 PM for guaranteed pickup.
+            Pick up in-store between 8–11 AM.
+          </p>
+        </div>
+
+        <form
+          id="preorder-form"
+          action="https://formspree.io/f/xpwzqkbn"
+          method="POST"
+          class="bg-white rounded-3xl shadow-sm p-8 sm:p-10 space-y-6"
+          data-anim
+          novalidate
+        >
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="block text-sm font-medium text-bark mb-1.5">Your Name <span aria-hidden="true" class="text-amber">*</span></label>
+              <input
+                id="name" name="name" type="text" required autocomplete="name"
+                placeholder="Ada Lovelace"
+                class="w-full border border-bark/20 rounded-xl px-4 py-3 text-bark bg-linen placeholder-bark/30 focus:border-amber focus:ring-2 focus:ring-amber/20 transition-colors outline-none"
+              />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-bark mb-1.5">Email <span aria-hidden="true" class="text-amber">*</span></label>
+              <input
+                id="email" name="email" type="email" required autocomplete="email"
+                placeholder="ada@example.com"
+                class="w-full border border-bark/20 rounded-xl px-4 py-3 text-bark bg-linen placeholder-bark/30 focus:border-amber focus:ring-2 focus:ring-amber/20 transition-colors outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-bark mb-1.5">Phone (optional)</label>
+            <input
+              id="phone" name="phone" type="tel" autocomplete="tel"
+              placeholder="+1 (555) 000-0000"
+              class="w-full border border-bark/20 rounded-xl px-4 py-3 text-bark bg-linen placeholder-bark/30 focus:border-amber focus:ring-2 focus:ring-amber/20 transition-colors outline-none"
+            />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="item" class="block text-sm font-medium text-bark mb-1.5">Item <span aria-hidden="true" class="text-amber">*</span></label>
+              <select
+                id="item" name="item" required
+                class="w-full border border-bark/20 rounded-xl px-4 py-3 text-bark bg-linen focus:border-amber focus:ring-2 focus:ring-amber/20 transition-colors outline-none cursor-pointer appearance-none"
+              >
+                <option value="">Choose a loaf…</option>
+                <optgroup label="Breads">
+                  <option value="Country Sourdough — $12">Country Sourdough — $12</option>
+                  <option value="Dark Rye — $10">Dark Rye — $10</option>
+                  <option value="Olive & Herb Focaccia — $9">Olive &amp; Herb Focaccia — $9</option>
+                </optgroup>
+                <optgroup label="Pastries">
+                  <option value="Butter Croissant (6-pack) — $28">Butter Croissant (6-pack) — $28</option>
+                  <option value="Morning Kouign-Amann — $6">Morning Kouign-Amann — $6</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label for="qty" class="block text-sm font-medium text-bark mb-1.5">Quantity <span aria-hidden="true" class="text-amber">*</span></label>
+              <input
+                id="qty" name="quantity" type="number" min="1" max="6" value="1" required
+                class="w-full border border-bark/20 rounded-xl px-4 py-3 text-bark bg-linen focus:border-amber focus:ring-2 focus:ring-amber/20 transition-colors outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="pickup-date" class="block text-sm font-medium text-bark mb-1.5">Pickup Date <span aria-hidden="true" class="text-amber">*</span></label>
+            <input
+              id="pickup-date" name="pickup_date" type="date" required
+              class="w-full border border-bark/20 rounded-xl px-4 py-3 text-bark bg-linen focus:border-amber focus:ring-2 focus:ring-amber/20 transition-colors outline-none cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <label for="notes" class="block text-sm font-medium text-bark mb-1.5">Notes (allergies, special requests)</label>
+            <textarea
+              id="notes" name="notes" rows="3"
+              placeholder="e.g. Gluten-free options? Extra sesame? Slice the loaf?"
+              class="w-full border border-bark/20 rounded-xl px-4 py-3 text-bark bg-linen placeholder-bark/30 focus:border-amber focus:ring-2 focus:ring-amber/20 transition-colors outline-none resize-none"
+            ></textarea>
+          </div>
+
+          <div id="form-success" role="alert" class="hidden bg-sage/10 border border-sage/30 text-sage rounded-xl px-5 py-4 text-sm font-medium">
+            Order received — we'll email you a confirmation within 24 hours. Thank you!
+          </div>
+          <div id="form-error" role="alert" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl px-5 py-4 text-sm font-medium">
+            Something went wrong. Please email us at <a href="mailto:hello@lumenandloaf.com" class="underline">hello@lumenandloaf.com</a>.
+          </div>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full bg-amber hover:bg-amber-dark text-white font-semibold py-4 rounded-xl transition-colors duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Submit Pre-Order
+          </button>
+
+          <p class="text-bark/40 text-xs text-center">
+            We'll confirm by email. Payment collected in-store at pickup.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─── VISIT ─────────────────────────────────────────────────────────────── -->
+    <section id="visit" class="bg-linen py-24 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-anim>
+          <p class="text-amber text-xs font-semibold tracking-[0.2em] uppercase mb-3">Find Us</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-bark">Come Visit</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8" data-anim>
+          <!-- Address -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-amber/10 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-bark mb-3">Location</h3>
+            <address class="not-italic text-bark/60 text-sm leading-relaxed">
+              142 Elm Street<br/>
+              Portland, OR 97201<br/>
+              <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+                class="text-amber hover:text-amber-dark transition-colors duration-150 mt-3 inline-block underline underline-offset-2">
+                Get Directions
+              </a>
+            </address>
+          </div>
+
+          <!-- Hours -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-amber/10 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-bark mb-3">Hours</h3>
+            <dl class="text-sm space-y-1.5 text-bark/60">
+              <div class="flex justify-between"><dt>Mon – Fri</dt><dd class="font-medium text-bark">7 AM – 4 PM</dd></div>
+              <div class="flex justify-between"><dt>Saturday</dt><dd class="font-medium text-bark">7 AM – 5 PM</dd></div>
+              <div class="flex justify-between"><dt>Sunday</dt><dd class="font-medium text-bark">8 AM – 2 PM</dd></div>
+              <div class="pt-2 text-xs text-amber font-medium">Kitchen closes 30 min early</div>
+            </dl>
+          </div>
+
+          <!-- Contact -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-amber/10 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-bark mb-3">Contact</h3>
+            <div class="text-sm space-y-2 text-bark/60">
+              <p>
+                <a href="tel:+15035550182" class="hover:text-amber transition-colors duration-150">(503) 555-0182</a>
+              </p>
+              <p>
+                <a href="mailto:hello@lumenandloaf.com" class="hover:text-amber transition-colors duration-150">hello@lumenandloaf.com</a>
+              </p>
+              <div class="flex gap-3 pt-3">
+                <a href="#" aria-label="Instagram" class="text-bark/40 hover:text-amber transition-colors duration-150 cursor-pointer">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#" aria-label="Facebook" class="text-bark/40 hover:text-amber transition-colors duration-150 cursor-pointer">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="mt-10 rounded-3xl overflow-hidden bg-bark/5 h-64 flex items-center justify-center border border-bark/10" data-anim aria-label="Map showing bakery location at 142 Elm Street, Portland OR">
+          <div class="text-center text-bark/30">
+            <svg class="w-12 h-12 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+            <p class="text-sm font-medium">142 Elm Street, Portland OR</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY ────────────────────────────────────────────────────────────── -->
+    <section id="gallery" class="bg-linen-dark py-24 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-anim>
+          <p class="text-amber text-xs font-semibold tracking-[0.2em] uppercase mb-3">Behind the Counter</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-bark">The Bakery</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" data-anim>
+          <!-- Gallery items use CSS art / gradient placeholders -->
+          <div class="gallery-item rounded-2xl bg-gradient-to-br from-amber/30 to-bark/20 row-span-2 min-h-[300px] flex items-end p-4">
+            <div class="bg-bark/60 backdrop-blur-sm rounded-xl px-3 py-2">
+              <p class="text-white text-xs font-medium">Morning loaves cooling on the rack</p>
+            </div>
+          </div>
+          <div class="gallery-item rounded-2xl bg-gradient-to-br from-bark/20 to-amber/10 min-h-[140px] flex items-end p-4">
+            <div class="bg-bark/60 backdrop-blur-sm rounded-xl px-3 py-2">
+              <p class="text-white text-xs font-medium">Croissant lamination</p>
+            </div>
+          </div>
+          <div class="gallery-item rounded-2xl bg-gradient-to-br from-amber/20 to-linen flex items-end p-4" style="min-height:140px">
+            <div class="bg-bark/60 backdrop-blur-sm rounded-xl px-3 py-2">
+              <p class="text-white text-xs font-medium">Starter — "Margot"</p>
+            </div>
+          </div>
+          <div class="gallery-item rounded-2xl bg-gradient-to-br from-sage/20 to-bark/10 min-h-[140px] flex items-end p-4">
+            <div class="bg-bark/60 backdrop-blur-sm rounded-xl px-3 py-2">
+              <p class="text-white text-xs font-medium">Focaccia with herbs</p>
+            </div>
+          </div>
+          <div class="gallery-item rounded-2xl bg-gradient-to-br from-bark/30 to-amber/20 min-h-[140px] flex items-end p-4">
+            <div class="bg-bark/60 backdrop-blur-sm rounded-xl px-3 py-2">
+              <p class="text-white text-xs font-medium">The stone deck oven</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+  <footer class="bg-bark-dark text-white py-16 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+        <div class="sm:col-span-2 md:col-span-1">
+          <div class="font-serif text-2xl font-bold mb-3">
+            Lumen <span class="text-amber">&amp;</span> Loaf
+          </div>
+          <p class="text-white/50 text-sm leading-relaxed">
+            Artisan bakery &amp; café in Portland, OR. Handcrafted bread since 2019.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-white/40 mb-4">Menu</h4>
+          <ul class="space-y-2 text-sm text-white/60">
+            <li><a href="#menu" class="hover:text-amber transition-colors duration-150">Breads</a></li>
+            <li><a href="#menu" class="hover:text-amber transition-colors duration-150">Pastries</a></li>
+            <li><a href="#menu" class="hover:text-amber transition-colors duration-150">Drinks</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-white/40 mb-4">Visit</h4>
+          <ul class="space-y-2 text-sm text-white/60">
+            <li>142 Elm Street</li>
+            <li>Portland, OR 97201</li>
+            <li><a href="tel:+15035550182" class="hover:text-amber transition-colors duration-150">(503) 555-0182</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-white/40 mb-4">Hours</h4>
+          <ul class="space-y-1.5 text-sm text-white/60">
+            <li>Mon – Fri: 7 AM – 4 PM</li>
+            <li>Sat: 7 AM – 5 PM</li>
+            <li>Sun: 8 AM – 2 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/30">
+        <p>&copy; 2026 Lumen &amp; Loaf LLC. All rights reserved.</p>
+        <p>Made with patience and good flour.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    toggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+    // Close mobile menu on nav link click
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Menu filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-bark', 'text-white');
+          b.classList.add('border', 'border-bark/20', 'text-bark');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('bg-bark', 'text-white');
+        btn.classList.remove('border', 'border-bark/20', 'text-bark');
+        btn.setAttribute('aria-selected', 'true');
+        menuCards.forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // Scroll-triggered fade-in
+    const animEls = document.querySelectorAll('[data-anim]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    animEls.forEach(el => observer.observe(el));
+
+    // Pre-order form with Formspree AJAX
+    const form = document.getElementById('preorder-form');
+    const successEl = document.getElementById('form-success');
+    const errorEl = document.getElementById('form-error');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      successEl.classList.add('hidden');
+      errorEl.classList.add('hidden');
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' },
+        });
+        if (res.ok) {
+          successEl.classList.remove('hidden');
+          form.reset();
+        } else {
+          errorEl.classList.remove('hidden');
+        }
+      } catch {
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Pre-Order';
+      }
+    });
+  </script>
+</body>
+</html>
